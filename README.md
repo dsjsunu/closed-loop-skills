@@ -65,3 +65,7 @@ python -m unittest discover -s tests -v
 examples/github-actions-test.yml 是 Windows/Linux CI 示例，尚未启用；需要时放入 .github/workflows/ 并使用具备权限的凭据推送。
 
 Skill 是工作流指导，不是独立运行的后台系统。完整执行依赖宿主的读取/编辑、命令执行和结果查看能力。仓库不含客户数据、业务源码或内部地址。
+
+## 多会话并行修复
+
+独立问题可以在多个会话和工作树里同时开展。每项带着自己的基线、改动和证据交接，由一个会话在当前正式基线上集成、验证组合候选，并按项目规则集中验收合入。[查看并行工作流](skills/closed-loop-repair/references/multi-agent-review.md#多会话并行修复)
