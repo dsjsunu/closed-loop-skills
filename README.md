@@ -10,7 +10,7 @@
 
 实线是主流程，虚线是回退与新问题入口。三个回退环各自对应一种真实情况：证据不足就补证据，验证或独立审查不通过就返工，人工验收不通过就回到方案。
 
-**重资源操作在“候选交付”这一环切出去。** 整本渲染、批量转换、批量截图这类动作用 [调度器](skills/closed-loop-repair/references/resource-scheduling.md) 承接：提交即返回队列号，准入在派发那一刻按内存与槽位决定，成功后产物旁带一份清单，再由验收门禁校验——绕过队列的产物拿不到清单，也就进不了验收。
+**重资源操作在“候选交付”这一环切出去。** 整本渲染、批量转换、批量截图这类动作交给独立的调度器：提交即返回队列号，准入在派发那一刻按内存与槽位决定，成功后产物旁带一份清单，再由验收门禁校验——绕过队列的产物拿不到清单，也就进不了验收。调度器是独立项目 [resource-scheduler](https://github.com/dsjsunu/resource-scheduler)，本仓库不包含它的实现。
 
 ## 核心逻辑
 
@@ -49,10 +49,6 @@
 沿用项目规则、复现方法和已有门禁，明确输入、代码、结果和完成标准。参见 [项目接入](skills/closed-loop-repair/references/project-adapter.md)。
 
 examples/project.json 与 examples/issue.json 是无需截图的 CSV 金额转换案例，全部为自造示例，不是实际执行证据。视觉项目可设置 visual 为 true，添加 visual_check 与 before/after 截图路径。
-
-## 重资源操作
-
-长任务（整本渲染、批量转换、批量截图）不要在工具调用里启动后等待：按 [重资源操作与调度器](skills/closed-loop-repair/references/resource-scheduling.md) 提交到项目调度器，提交即返回、用状态查询取进度，成功后由产物清单交给验收门禁校验。判定标准是“会不会让别人卡住”，不是“用不用 CPU”。
 
 ## 多 agent 与项目工作流
 
